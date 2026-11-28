@@ -62,6 +62,21 @@ Alternative phone number and customer email are optional; delivery town, local g
 
 Place uploaded images or videos in `src/assets`, import them in `src/App.jsx`, and replace the relevant `image` or `src` values. Prefer verified Tomi product photographs over generic watch imagery. Do not claim packaging or features that have not been verified.
 
+## Deploy to GitHub Pages
+
+The included GitHub Actions workflow builds the app and deploys `dist` on pushes to `main`.
+
+1. Push the project to the `main` branch on GitHub.
+2. In **Settings → Pages**, set the source to **GitHub Actions**.
+3. In **Settings → Secrets and variables → Actions**, add these repository secrets:
+   - `VITE_EMAILJS_SERVICE_ID`
+   - `VITE_EMAILJS_TEMPLATE_ID`
+   - `VITE_EMAILJS_PUBLIC_KEY`
+   - `VITE_ORDER_EMAIL`
+4. Open the **Actions** tab and confirm the Pages deployment workflow succeeds.
+
+The Vite build uses relative asset paths so it works from a GitHub project page URL.
+
 ## Deploy to Vercel
 
 1. Push the project to GitHub.
