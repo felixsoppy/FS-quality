@@ -21,11 +21,11 @@ Create an EmailJS account and an email template containing these variables:
 - `alternative_phone_number`
 - `customer_email`
 - `delivery_address`
-- `delivery_town`
-- `delivery_local_government`
 - `delivery_state`
+- `available_next_1_3_days`
 - `selected_colour`
 - `quantity`
+- `note`
 - `additional_requirements`
 - `payment_method`
 - `order_date`
@@ -49,7 +49,7 @@ VITE_ORDER_EMAIL=your_actual_gmail_address@gmail.com
 ```
 
 Restart the development server after changing environment variables.
-Alternative phone number and customer email are optional; delivery town, local government area and state are required.
+Alternative phone number and customer email are optional; delivery state is required.
 
 ## Change products and contact details
 

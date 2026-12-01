@@ -6,9 +6,11 @@ import {
 } from 'lucide-react'
 import Tomi1 from './images/Tomi 1.jpeg'
 import Tomi2 from './images/Tomi2.jpeg'
-import Tomi3 from './images/Tomi3.jfif'
+import Tomi3 from './images/Tomi3.jpeg'
 import Tomi0 from './images/Tomi0.jfif'
 import Tomi4 from './images/Tomi4.jpeg'
+import GuaranteeBadge from './images/Guarantee.webp'
+import PaymentOnDelivery from './images/payment on delivery.jpg'
 
 const colors = {
   ink: '#171512',
@@ -65,7 +67,7 @@ function App() {
   const [status, setStatus] = useState(null)
   const [form, setForm] = useState({
     name: '', phone: '', alternatePhone: '', email: '', address: '',
-    town: '', localGovernment: '', state: '', quantity: 1, requirements: '', consent: false,
+    state: '', availableNextDays: '', quantity: 1, note: '', consent: false,
   })
 
   const scrollTo = (id) => {
@@ -77,7 +79,7 @@ function App() {
     setForm((current) => ({
       ...current,
       quantity: product.quantity,
-      requirements: `${product.detail} package — ${product.price}${current.requirements ? `\n${current.requirements}` : ''}`,
+      note: `${product.detail} package — ${product.price}${current.note ? `\n${current.note}` : ''}`,
     }))
     scrollTo('order')
   }
@@ -94,9 +96,12 @@ function App() {
     const phonePattern = /^(?:\+?\d[\d\s-]{7,14})$/
     const cleanPhone = form.phone.replace(/[^\d+]/g, '')
     const cleanAlternatePhone = form.alternatePhone.replace(/[^\d+]/g, '')
-    if (!form.name.trim() || !form.phone.trim() || !form.address.trim()
-      || !form.town.trim() || !form.localGovernment.trim() || !form.state.trim()) {
-      setStatus({ type: 'error', message: 'Please complete your name, primary phone, address, town, local government area and state.' })
+    if (!form.name.trim() || !form.phone.trim() || !form.address.trim() || !form.state.trim()) {
+      setStatus({ type: 'error', message: 'Please complete your name, primary phone, delivery address and state.' })
+      return
+    }
+    if (!form.availableNextDays) {
+      setStatus({ type: 'error', message: 'Please tell us whether you will be available in the next 1–3 days.' })
       return
     }
     if (!phonePattern.test(form.phone.trim()) || cleanPhone.length < 8) {
@@ -146,11 +151,10 @@ function App() {
           `Alternative phone: ${form.alternatePhone.trim() || 'Not provided'}`,
           `Customer email: ${form.email.trim() || 'Not provided'}`,
           `Delivery address: ${form.address.trim()}`,
-          `Town: ${form.town.trim()}`,
-          `Local government area: ${form.localGovernment.trim()}`,
           `State: ${form.state.trim()}`,
+          `Available in the next 1–3 days: ${form.availableNextDays}`,
           `Quantity: ${Number(form.quantity)}`,
-          `Additional requirements: ${form.requirements.trim() || 'None'}`,
+          `Note: ${form.note.trim() || 'None'}`,
           'Payment method: Payment on Delivery',
           `Order date: ${new Date().toLocaleString()}`,
         ].join('\n'),
@@ -159,19 +163,19 @@ function App() {
         alternative_phone_number: form.alternatePhone.trim() || 'Not provided',
         customer_email: form.email.trim() || 'Not provided',
         delivery_address: form.address.trim(),
-        delivery_town: form.town.trim(),
-        delivery_local_government: form.localGovernment.trim(),
         delivery_state: form.state.trim(),
+        available_next_1_3_days: form.availableNextDays,
         selected_colour: 'Not specified',
         quantity: Number(form.quantity),
-        additional_requirements: form.requirements.trim() || 'None',
+        note: form.note.trim() || 'None',
+        additional_requirements: form.note.trim() || 'None',
         payment_method: 'Payment on Delivery',
         order_date: new Date().toLocaleString(),
       }, { publicKey })
       setStatus({ type: 'success', message: 'Order submitted successfully. FS QUALITY will contact you to confirm the details.' })
       setForm({
         name: '', phone: '', alternatePhone: '', email: '', address: '',
-        town: '', localGovernment: '', state: '', quantity: 1, requirements: '', consent: false,
+        state: '', availableNextDays: '', quantity: 1, note: '', consent: false,
       })
     } catch (error) {
       const details = error && typeof error === 'object'
@@ -241,15 +245,17 @@ function App() {
             </div>
             <div className="row g-4">
               {products.map((product) => (
-                <div className="col-md-6 col-lg-4" key={product.detail}>
+                <div className="col-md-6 col-lg-4 " key={product.detail}>
                   <article className="card h-100 shadow-sm border-0 overflow-hidden">
-                    <div className="position-relative">
+                    <div className="px-4 pt-4 pb-3 col-5 mx-auto">
+                      <span className="text-uppercase fw-bolder " style={{  fontSize: '22px', letterSpacing: '1.5px' }}>{product.detail}</span>
+                    </div>
+                    <div>
                       <img className="card-img-top" src={product.image} alt={`${product.name}, ${product.detail}`} loading="lazy" style={{ height: 360, objectFit: 'cover' }} />
-                      <span className="badge position-absolute top-0 start-0 m-3 rounded-pill p-2" style={{ background: colors.ink }}>{product.detail}</span>
                     </div>
                     <div className="card-body p-4">
                       <span className="text-uppercase small fw-bold" style={{ color: colors.brown, letterSpacing: '1px' }}>Tomi Collection</span>
-                      <h3 className="h5 mt-2" style={headingStyle}>{product.name}</h3>
+                      <h3 className="h6 mt-2" style={headingStyle}>Free delivery  <span className='text-danger mx-2'>x</span>  Payment on delivery</h3>
                       <p className="text-secondary small">{product.quantity} {product.quantity === 1 ? 'watch' : 'watches'} package</p>
                       <div className="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
                         <strong className="fs-5">{product.price}</strong>
@@ -326,13 +332,27 @@ function App() {
                 </div>
               ))}
             </div>
+            <div className="card border-0 shadow-sm mt-4 p-3 p-md-4">
+              <div className="row align-items-center g-3">
+                <div className="col-4 col-sm-3 col-md-2 text-center">
+                  <img className="img-fluid" src={GuaranteeBadge} alt="30-day money-back guarantee badge" loading="lazy" style={{ maxHeight: 150, objectFit: 'contain' }} />
+                </div>
+                <div className="col-8 col-sm-9 col-md-10">
+                  <span style={kickerStyle}>SHOP WITH CONFIDENCE</span>
+                  <h3 className="h4 mt-2 mb-1" style={headingStyle}>30-Day Money-Back Guarantee</h3>
+                  <p className="small text-secondary mb-0">Your watch purchase is covered by the 30-day money-back guarantee.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         <section style={{ ...sectionStyle, background: colors.brownDark, color: 'white' }}>
           <div className="container">
             <div className="row align-items-center g-4">
-              <div className="col-sm-4 col-lg-2"><div className="border rounded-3 p-4 text-center"><Truck size={32} /><strong className="d-block mt-2 small">PAYMENT<br />ON DELIVERY</strong></div></div>
+              <div className="col-sm-4 col-lg-2">
+                <img className="img-fluid rounded-3" src={PaymentOnDelivery} alt="Pay on delivery" loading="lazy" style={{ width: '100%', maxHeight: 150, objectFit: 'contain', background: 'white' }} />
+              </div>
               <div className="col-sm-8 col-lg-4">
                 <span style={{ ...kickerStyle, color: '#d3bba8' }}>SHOP WITH CONFIDENCE</span>
                 <h2 className="h2 mt-2 text-white" style={headingStyle}>Convenient, Direct and Secure</h2>
@@ -358,11 +378,29 @@ function App() {
                 <div className="col-12"><label className="form-label fw-semibold w-100">Alternative Phone Number <span className="text-secondary fw-normal">(optional)</span><input className="form-control mt-2" name="alternatePhone" value={form.alternatePhone} onChange={updateForm} placeholder="Optional second contact number" inputMode="tel" /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold w-100">Email Address <span className="text-secondary fw-normal">(optional)</span><input className="form-control mt-2" name="email" type="email" value={form.email} onChange={updateForm} placeholder="you@example.com" /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold w-100">Delivery Address <span className="text-danger">*</span><textarea className="form-control mt-2 w-100" name="address" value={form.address} onChange={updateForm} placeholder="Full address, city and nearest landmark" required rows="3" style={{ width: '100%' }} /></label></div>
-                <div className="col-12"><label className="form-label fw-semibold w-100">Delivery Town <span className="text-danger">*</span><input className="form-control mt-2" name="town" value={form.town} onChange={updateForm} placeholder="Town or city" required /></label></div>
-                <div className="col-12"><label className="form-label fw-semibold w-100">Delivery Local Government Area <span className="text-danger">*</span><input className="form-control mt-2" name="localGovernment" value={form.localGovernment} onChange={updateForm} placeholder="Local government area" required /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold w-100">Delivery State <span className="text-danger">*</span><input className="form-control mt-2" name="state" value={form.state} onChange={updateForm} placeholder="State" required /></label></div>
+               
                 <div className="col-12"><label className="form-label fw-semibold">Quantity <span className="text-danger">*</span><input className="form-control mt-2" name="quantity" type="number" min="1" value={form.quantity} onChange={updateForm} required /></label></div>
-                <div className="col-12"><label className="form-label fw-semibold w-100">Additional Requirements<textarea className="form-control mt-2" name="requirements" value={form.requirements} onChange={updateForm} placeholder="Optional delivery or gifting details" rows="4" style={{ width: '100%' }} /></label></div>
+                 <fieldset className="col-12 border-0 p-0 my-4">
+                  <p className="form-label fw-semi-bold">Will you be available in the next 1–3 days? <span className="text-danger">*</span></p>
+                  <div className="d-flex gap-4 ">
+                    {['Yes', 'No'].map((answer) => (
+                      <label className="form-check d-flex align-items-center gap-2 mb-0" key={answer}>
+                        <input
+                          className="form-check-input  "
+                          type="radio"
+                          name="availableNextDays"
+                          value={answer}
+                          checked={form.availableNextDays === answer}
+                          onChange={updateForm}
+                          required
+                        />
+                        <span className="form-check-label">{answer}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="col-12"><label className="form-label fw-semibold w-100">Note<textarea className="form-control mt-2" name="note" value={form.note} onChange={updateForm} placeholder="Have any question?" rows="4" style={{ width: '100%' }} /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold">Payment Method</label><div className="form-control d-flex align-items-center gap-2" style={{ background: colors.cream, color: colors.brownDark }}><PackageCheck size={19} /> Payment on Delivery</div></div>
                 <div className="col-12"><label className="form-check d-flex gap-2"><input className="form-check-input flex-shrink-0" name="consent" type="checkbox" checked={form.consent} onChange={updateForm} /><span className="form-check-label small">I confirm that the order and delivery details above are correct.</span></label></div>
               </div>
@@ -380,7 +418,7 @@ function App() {
           <div className="row g-4">
             <div className="col-md-6 col-lg-5"><strong className="fs-5">FS QUALITY</strong><p className="small mt-3 mb-0" style={{ color: '#aaa59e' }}>Carefully presented watches and a simple, customer-focused ordering experience.</p></div>
             <div className="col-6 col-md-3"><h3 className="h6">Quick Links</h3>{navLinks.map(([label, id]) => <button key={id} className="btn btn-link d-block p-0 text-decoration-none small mb-2" style={{ color: '#aaa59e' }} type="button" onClick={() => scrollTo(id)}>{label}</button>)}</div>
-            <div className="col-6 col-md-3"><h3 className="h6">Contact</h3><p className="small mb-2" style={{ color: '#aaa59e' }}><Phone size={15} className="me-2" />+234 000 000 0000</p><p className="small" style={{ color: '#aaa59e' }}>FS_QUALITY_GMAIL_ADDRESS</p></div>
+            <div className="col-6 col-md-3"><h3 className="h6">Contact</h3><p className="small mb-2" style={{ color: '#aaa59e' }}><Phone size={15} className="me-2" />+234 813 101 8731</p><p className="small" style={{ color: '#aaa59e' }}></p></div>
           </div>
           <div className="d-flex flex-column flex-sm-row justify-content-between gap-2 border-top mt-4 pt-3 small" style={{ borderColor: '#302e2a', color: '#77736d' }}>
             <span>© {new Date().getFullYear()} FS QUALITY. All rights reserved.</span><span>Elegance. Quality. Confidence.</span>
