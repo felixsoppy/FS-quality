@@ -64,8 +64,8 @@ const kickerStyle = { color: colors.brown, fontSize: '.75rem', fontWeight: 800, 
 function App() {
 
   useEffect(() => {
-    ReactPixel.default.init('1854506162364170')
-    ReactPixel.default.pageView()
+    ReactPixel.init('1854506162364170');
+    ReactPixel.pageView();
   }, []);
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState(null)
@@ -131,15 +131,16 @@ function App() {
       return
     }
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim()
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim()
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim()
-    const recipientEmail = import.meta.env.VITE_ORDER_EMAIL?.trim()
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    const recipientEmail = import.meta.env.VITE_ORDER_EMAIL
     if (!serviceId || !templateId || !publicKey || !recipientEmail || recipientEmail === 'FS_QUALITY_GMAIL_ADDRESS') {
       setStatus({
         type: 'error',
         message: 'Email service is not configured yet. Set the EmailJS service, template and public key plus a real order recipient, then restart the app.',
       })
+      
       return
     }
 
@@ -178,7 +179,6 @@ function App() {
         payment_method: 'Payment on Delivery',
         order_date: new Date().toLocaleString(),
       }, { publicKey })
-      ReactPixel.default.track('Lead')
       setStatus({ type: 'success', message: 'Order submitted successfully. FS QUALITY will contact you to confirm the details.' })
       setForm({
         name: '', phone: '', alternatePhone: '', email: '', address: '',
