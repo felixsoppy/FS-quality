@@ -64,8 +64,8 @@ const kickerStyle = { color: colors.brown, fontSize: '.75rem', fontWeight: 800, 
 function App() {
 
   useEffect(() => {
-    ReactPixel.init('1854506162364170');
-    ReactPixel.pageView();
+    ReactPixel.default.init('1854506162364170')
+    ReactPixel.default.pageView()
   }, []);
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState(null)
@@ -178,7 +178,7 @@ function App() {
         payment_method: 'Payment on Delivery',
         order_date: new Date().toLocaleString(),
       }, { publicKey })
-      ReactPixel.track('Lead')
+      ReactPixel.default.track('Lead')
       setStatus({ type: 'success', message: 'Order submitted successfully. FS QUALITY will contact you to confirm the details.' })
       setForm({
         name: '', phone: '', alternatePhone: '', email: '', address: '',
