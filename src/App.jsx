@@ -63,10 +63,14 @@ const kickerStyle = { color: colors.brown, fontSize: '.75rem', fontWeight: 800, 
 
 function App() {
 
-  useEffect(() => {
+ useEffect(() => {
+  if (typeof window !== 'undefined' && ReactPixel && typeof ReactPixel.init === 'function') {
     ReactPixel.init('1854506162364170');
     ReactPixel.pageView();
-  }, []);
+  } else {
+    console.error('Facebook Pixel failed to initialize');
+  }
+}, []);
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState(null)
   const [submitting, setSubmitting] = useState(false)
