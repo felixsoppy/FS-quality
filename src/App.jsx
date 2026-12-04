@@ -179,6 +179,7 @@ function App() {
         payment_method: 'Payment on Delivery',
         order_date: new Date().toLocaleString(),
       }, { publicKey })
+      ReactPixel.track('Lead');
       setStatus({ type: 'success', message: 'Order submitted successfully. FS QUALITY will contact you to confirm the details.' })
       setForm({
         name: '', phone: '', alternatePhone: '', email: '', address: '',
