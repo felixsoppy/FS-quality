@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import ReactPixel from 'react-facebook-pixel';
+import { useState } from 'react'
+
 import emailjs from '@emailjs/browser'
 import {
   ArrowRight, ChevronRight, Clock3, Gift, Heart, Menu, PackageCheck,
@@ -62,11 +62,6 @@ const headingStyle = { color: colors.ink, fontFamily: 'Georgia, serif', letterSp
 const kickerStyle = { color: colors.brown, fontSize: '.75rem', fontWeight: 800, letterSpacing: '2px' }
 
 function App() {
-
-  useEffect(() => {
-    ReactPixel.init('1854506162364170');
-    ReactPixel.pageView();
-  }, []);
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState(null)
   const [submitting, setSubmitting] = useState(false)
@@ -140,7 +135,6 @@ function App() {
         type: 'error',
         message: 'Email service is not configured yet. Set the EmailJS service, template and public key plus a real order recipient, then restart the app.',
       })
-      
       return
     }
 
@@ -255,7 +249,7 @@ function App() {
                 <div className="col-md-6 col-lg-4 " key={product.detail}>
                   <article className="card h-100 shadow-sm border-0 overflow-hidden">
                     <div className="px-4 pt-4 pb-3 col-5 mx-auto">
-                      <span className="text-uppercase fw-bolder " style={{ fontSize: '22px', letterSpacing: '1.5px' }}>{product.detail}</span>
+                      <span className="text-uppercase fw-bolder " style={{  fontSize: '22px', letterSpacing: '1.5px' }}>{product.detail}</span>
                     </div>
                     <div>
                       <img className="card-img-top" src={product.image} alt={`${product.name}, ${product.detail}`} loading="lazy" style={{ height: 360, objectFit: 'cover' }} />
@@ -386,9 +380,9 @@ function App() {
                 <div className="col-12"><label className="form-label fw-semibold w-100">Email Address <span className="text-secondary fw-normal">(optional)</span><input className="form-control mt-2" name="email" type="email" value={form.email} onChange={updateForm} placeholder="you@example.com" /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold w-100">Delivery Address <span className="text-danger">*</span><textarea className="form-control mt-2 w-100" name="address" value={form.address} onChange={updateForm} placeholder="Full address, city and nearest landmark" required rows="3" style={{ width: '100%' }} /></label></div>
                 <div className="col-12"><label className="form-label fw-semibold w-100">Delivery State <span className="text-danger">*</span><input className="form-control mt-2" name="state" value={form.state} onChange={updateForm} placeholder="State" required /></label></div>
-
+               
                 <div className="col-12"><label className="form-label fw-semibold">Quantity <span className="text-danger">*</span><input className="form-control mt-2" name="quantity" type="number" min="1" value={form.quantity} onChange={updateForm} required /></label></div>
-                <fieldset className="col-12 border-0 p-0 my-4">
+                 <fieldset className="col-12 border-0 p-0 my-4">
                   <p className="form-label fw-semi-bold">Will you be available in the next 1–3 days? <span className="text-danger">*</span></p>
                   <div className="d-flex gap-4 ">
                     {['Yes', 'No'].map((answer) => (
