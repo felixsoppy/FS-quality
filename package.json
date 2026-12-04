@@ -8,15 +8,16 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-     "predeploy": "npm run build",
-  "deploy": "gh-pages -d dist"
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "bootstrap": "^5.3.9",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-facebook-pixel": "^1.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
