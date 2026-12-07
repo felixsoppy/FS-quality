@@ -29,9 +29,9 @@ const navLinks = [
 ]
 
 const products = [
-  { name: 'Tomi Double-Strap Watch', detail: 'Buy 1', price: '₦35,000', quantity: 1, image: Tomi2 },
-  { name: 'Tomi Double-Strap Watch', detail: 'Buy 2', price: '₦64,000', quantity: 2, image: Tomi3 },
-  { name: 'Tomi Double-Strap Watch', detail: 'Buy 3', price: '₦90,000', quantity: 3, image: Tomi1 },
+  { name: 'Tomi Double-Strap Watch', detail: 'Buy 1', price: '₦35,000', value: 35000, quantity: 1, image: Tomi2 },
+  { name: 'Tomi Double-Strap Watch', detail: 'Buy 2', price: '₦64,000', value: 64000, quantity: 2, image: Tomi3 },
+  { name: 'Tomi Double-Strap Watch', detail: 'Buy 3', price: '₦90,000', value: 90000, quantity: 3, image: Tomi1 },
 ]
 
 const galleryItems = products.map((product) => ({
@@ -208,7 +208,11 @@ function App() {
         order_date: new Date().toLocaleString(),
       }, { publicKey })
       if (window.fbq) {
-        window.fbq('track', 'Lead');
+        const selectedPackage = products.find((product) => product.quantity === Number(form.quantity))
+        window.fbq('track', 'Purchase', {
+          ...(selectedPackage ? { value: selectedPackage.value } : {}),
+          currency: 'NGN',
+        })
       }
       setStatus({ type: 'success', message: 'Order submitted successfully. FS QUALITY will contact you to confirm the details.' })
       setForm({
